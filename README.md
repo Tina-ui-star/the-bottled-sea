@@ -1,38 +1,40 @@
-# The Bottled Sea
+# 🫙 瓶中海 · The Bottled Sea
 
-An interactive 3D voxel diorama of a square-rigged brig sailing between two island beacons inside a glass bottle — built from scratch with **vanilla WebGL 2**, custom **GLSL ES 3.00** shaders, and zero external dependencies.
+一款运行在浏览器中的互动式 3D 瓶中海洋微缩景观。打开网页即可在玻璃瓶中探索五种截然不同的海洋秘境，支持多角度观察、时间流逝与白噪音伴随，适合作为桌面减压视觉摆件。
 
-## Features
+🔗 **在线体验**：`https://你的用户名.github.io/the-bottled-sea/`
 
-- **Custom WebGL 2 Rendering Pipeline**: Hand-written matrix math, instanced voxel rendering (`drawArraysInstanced`), Fresnel glass bottle refraction/reflection shader, and multi-wave vertex displacement for ocean swells and wake foam.
-- **Physics-Driven Buoyancy**: Four-point waterline wave sampling drives damped heave, roll, and pitch responses for the brig across three sea states (*Calm*, *Breeze*, and *Gale*).
-- **Interactive Controls**:
-  - **Camera**: Drag to orbit, scroll or pinch to zoom, or use Arrow keys / `+` / `-` / `Home`.
-  - **Helm & Crew**: Switch control between the **Ship** and either **Sailor** (`W/A/S/D` or on-screen buttons) to steer the brig or walk around the deck.
-  - **Customization**: Toggle sailor speech bubbles, customize sailor expressions, toggle floating heart bubbles, or pause motion.
-- **Lightweight Compressed Assets**: Voxel geometry data is deflate-compressed and decoded in the browser via the native `DecompressionStream` API.
+---
 
-## Project Structure
+## ✨ 核心特色
 
-```text
-.
-├── index.html   # Main application markup, styling, WebGL 2 engine, and shaders
-├── models.js    # Deflate-compressed voxel mesh dataset
-├── README.md    # Project documentation
-└── LICENSE      # MIT License
-```
+* **五款独立主题生态瓶**
+  * **Coral Reef（热带珊瑚礁）**：阳光穿透清澈海水，五彩珊瑚与热带鱼群穿梭其间。
+  * **Sunken Shipwreck（海盗沉船）**：静谧海底的古老木船残骸与海底宝藏氛围。
+  * **Arctic Iceberg（北极冰川）**：浮冰漂流与极地冷色调光影。
+  * **Deep Sea Abyss（深海热泉）**：幽暗深海中的热液喷口与发光生物微光。
+  * **Classic Ship in a Bottle（经典瓶中帆船）**：致敬传统工艺的精致复古航海模型。
+* **沉浸式环境与声景**
+  * **环境音效**：右上角一键开启/关闭轻柔的海浪白噪音，营造专注与放松氛围。
+  * **动态调节**：底部控制栏支持调节时间流速（暂停/常速/加速）以及切换白天与夜晚/深邃光影模式。
+* **自由交互与个性化**
+  * **360° 自由视角**：鼠标左键拖拽旋转观察瓶身细节，滚轮缩放远近，支持一键回正视角与开启自动展示旋转。
+  * **专属瓶身铭牌**：顶部支持自定义输入瓶身标签文字，打造属于你的专属收藏瓶。
 
-## Running Locally
+---
 
-Because `models.js` loads cleanly without `fetch` CORS restrictions, you can either:
-1. Open `index.html` directly in any modern WebGL 2–enabled browser (Chrome, Edge, Firefox, Safari).
-2. Or serve the folder locally:
-   ```bash
-   npx serve .
-   ```
+## 📸 界面预览
 
-## Deployment (GitHub Pages)
+<img width="1693" height="505" alt="image" src="https://github.com/user-attachments/assets/4602439c-2804-4fc3-8d4d-16a4cebd629e" />
+细节：人物可以移动交互
+<img width="1717" height="864" alt="image" src="https://github.com/user-attachments/assets/52b2eca7-c9a9-4e1f-8840-955419975bdf" />
+主界面全景：阳光穿透海水的热带珊瑚礁生态瓶
 
-1. Push this repository to GitHub.
-2. Go to **Settings → Pages**.
-3. Under **Build and deployment**, select **Deploy from a branch**, choose `main` and `/ (root)`, and click **Save**.
+
+
+---
+
+## 🛠️ 技术栈
+
+* **3D 渲染引擎**：Three.js（程序化建模、动态水面 Shader 与粒子光影）
+* **纯前端架构**：原生 HTML5 / CSS3 / JavaScript，无需后端服务器，打开即玩。
